@@ -20,3 +20,10 @@ EventSystem: `NavEvents`
 LocalApi: `MarketApi`
 
 EventSystem: `MarketEvents`
+
+## World
+> `FarTrader.World`
+
+LocalApi: `WorldApi`
+
+EventSystem: `WorldEvents`
