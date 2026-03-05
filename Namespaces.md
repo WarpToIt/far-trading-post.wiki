@@ -27,3 +27,10 @@ EventSystem: `MarketEvents`
 LocalApi: `WorldApi`
 
 EventSystem: `WorldEvents`
+
+## Database
+> `FarTrader.Database`
+
+LocalApi: `DbApi`
+
+EventSystem: `-`
