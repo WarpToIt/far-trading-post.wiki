@@ -110,6 +110,10 @@ public interface INavigableScreen
 {
   public MenuScreens Identity { get ; }
 
+  public bool IsOpen { get ; }
+
+  public bool IsVisible { get ; }
+
   public void Open() ; // Open this screen in its default configuration, if possible.
 
   public void Close() ; // Cancel any ongoing or pending actions and close this screen.
