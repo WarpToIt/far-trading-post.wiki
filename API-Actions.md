@@ -3,7 +3,7 @@
 ## Security Actions
 > Actions that handle sensitive user information, such as passwords, sessions and account details.
 
-([more]())
+([more](https://github.com/WarpToIt/far-trading-post/wiki/Security-Actions))
 
 
 ## Navigation Actions
