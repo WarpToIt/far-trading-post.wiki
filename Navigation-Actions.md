@@ -23,11 +23,7 @@ public enum MenuScreens
 > [!WARNING]
 > I'm not sure if I want to handle this with an enum. At least not generically.
 
-## Actions
-- `Open` a specific screen.
-- `Close` a specific screen.
-- `Show` a specific screen.
-- `Hide` a specific screen.
+## Navigation API Class
 ```cs
 namespace FarTrader.Navigation
 {
@@ -66,7 +62,49 @@ public class NavApi : MonoBehaviour
 }
 }
 ```
+## Screen Actions
+- `Open` a specific screen.
+- `Close` a specific screen.
+- `Show` a specific screen.
+- `Hide` a specific screen.
 
+## Unique Screen Actions
+### Unique Login Screen Actions
+- `SubmitLoginRequest`
+  - **description:** takes textfield information and makes a request to the security api
+  - **textfield:** `email`: string - user's email
+  - **textfield:** `password`: string - user's password
+
+### Unique Registration Screen Actions
+- `SubmitRegistrationRequest`
+  - **description:** takes textfield information and makes a request to the security api
+  - **textfield:** `name`: string - user's username
+  - **textfield:** `email`: string - user's email
+  - **textfield:** `password`: string - user's password
+  - **textfield:** `confirmPassword`: string - confirmation copy of user's password
+
+### Unique TradeWith Screen Actions
+- `InitiateTransaction`
+  - **description:** fires an event which opens the transaction dialog with the selected lot's information
+  - **selection:** `trade listing`:
+> [!NOTE]
+> I need to get back to how exactly this is going to be implemented.
+
+## Trade Listing
+> namespace `FarTrader.Marketplace`
+- owner
+- individual lot bulk (tonnes)
+- lots available
+- total bulk (tonnes)
+- unit market value
+- lot market value
+- total market value
+- item prototype
+  - name
+  - category
+  - unit value
+
+## INavigableScreen
 ```cs
 namespace FarTrader.Navigation
 {
