@@ -70,14 +70,14 @@ public class NavApi : MonoBehaviour
 
 ## Unique Screen Actions
 ### Unique Login Screen Actions
-- `SubmitLoginRequest`
-  - **description:** takes textfield information and makes a request to the security api
+- `SubmitLoginCredentials`
+  - **description:** fires an event containing textfield information to the authentication api
   - **textfield:** `email`: string - user's email
   - **textfield:** `password`: string - user's password
 
 ### Unique Registration Screen Actions
-- `SubmitRegistrationRequest`
-  - **description:** takes textfield information and makes a request to the security api
+- `SubmitRegistration`
+  - **description:** fires an event containing textfield information to the authentication api
   - **textfield:** `name`: string - user's username
   - **textfield:** `email`: string - user's email
   - **textfield:** `password`: string - user's password
@@ -85,10 +85,8 @@ public class NavApi : MonoBehaviour
 
 ### Unique TradeWith Screen Actions
 - `InitiateTransaction`
-  - **description:** fires an event which opens the transaction dialog with the selected lot's information
-  - **selection:** `trade listing`:
-> [!NOTE]
-> I need to get back to how exactly this is going to be implemented.
+  - **description:** fires an event containing selection information to the marketplace api, which in turn fires an event to open the transactionDialogScreen
+  - **selection:** `tradeListing`
 
 ## Trade Listing
 > namespace `FarTrader.Marketplace`
