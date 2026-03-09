@@ -3,11 +3,11 @@
 
 | Method | Endpoint         | Description                            |
 |--------|------------------|----------------------------------------|
-| POST   | `/auth`          | Request to receive a new token         |
+| GET    | `/auth`          | Request to receive a new token         |
 | PUT    | `/auth/{id}`     | Request to extend a token's lifespan   |
 | DELETE | `/auth/{id}`     | Request to cancel a token's lifespan   |
 
-## POST `/auth`
+## GET `/auth`
 ### Request Body
 - `email`: string - User's email address
 - `passkey`: string - The user's hashed password
@@ -18,7 +18,7 @@
 }
 ```
 ```sh
-curl -X POST 'https://localhost:4141/auth' -H 'Content-Type: application/json' -d '{"email": "amy@sally.com", "passkey": "89342tfoweflskdfiuhl"}'
+curl -X GET 'https://localhost:4141/auth' -H 'Content-Type: application/json' -d '{"email": "amy@sally.com", "passkey": "89342tfoweflskdfiuhl"}'
 ```
 
 ### Response Body
