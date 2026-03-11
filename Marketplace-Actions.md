@@ -28,19 +28,111 @@ curl -X GET 'https://localhost:4141/inventory/123456' -H 'Content-Type: applicat
 
 ### Response Body
 - `data`: array
-  - `owner_id`: - The user id of the owner
   - `proto_id`: int - prototype id of the item
   - `uid`: int - The (per-user) unique id of the item
-  - `count`: int - how many units owned
+  - `count`: int - how many units are owned
   - `want`: number - how much the item is desired
-- `error`: string - information on what went wrong, if anything
-  - `###` user not found
-  - `###` invalid token
-  - `###` expired token
-  - `###` inventory is empty
+- `error`: array
+  - string - information on what went wrong, if anything
+    - `###` user not found
+    - `###` invalid token
+    - `###` expired token
+    - `###` inventory is empty
 ```json
 {
-  "data": [ {"owner_id": 123456, "proto_id": 234567, "uid": 345678, "count": 17, "want": 0.85} ], 
-  "error": ""
+  "data": [ {"proto_id": 234567, "uid": 345678, "count": 17, "want": 0.85} ], 
+  "error": [ "" ]
+}
+```
+
+## POST `/inventory/{actor_id}`
+### Request Body
+- `token`: string - The user's new authentication token
+- `proto_id`: int - the id of the item's prototype
+- `count`: int - how many of the item to give
+- `want`: number - how much the item is desired (optional)
+```json
+{
+  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo",
+  "proto_id": 234567,
+  "count": 17,
+  "want": 0.85
+}
+```
+```sh
+curl -X POST 'https://localhost:4141/inventory/123456' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","proto_id":234567,"count":17,"want":0.85}'
+```
+
+### Response Body
+- `error`: array
+  - string - information on what went wrong, if anything
+    - `###` user not found
+    - `###` invalid token
+    - `###` expired token
+    - `###` invalid item prototype id
+```json
+{
+  "error": [ "" ]
+}
+```
+
+## PUT `/inventory/{actor_id}/{recipient_id}`
+### Request Body
+- `token`: string - The user's new authentication token
+- `uid`: int - The (per-user) unique id of the item
+- `count`: int - how many of the item to transfer
+```json
+{
+  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo",
+  "uid": 345678,
+  "count": 17
+}
+```
+```sh
+curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
+```
+
+### Response Body
+- `uid`: string - The (per-user) unique id of the item at the recipient
+- `error`: array
+  - string - information on what went wrong, if anything
+    - `###` user not found
+    - `###` target not found
+    - `###` invalid token
+    - `###` expired token
+    - `###` invalid item uid
+```json
+{
+  "uid": 456789,
+  "error": [ "" ]
+}
+```
+
+## DELETE `/inventory/{actor_id}`
+### Request Body
+- `token`: string - The user's new authentication token
+- `uid`: int - The (per-user) unique id of the item
+- `count`: int - how many of the item to delete (optional)
+```json
+{
+  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo",
+  "uid": 345678,
+  "count": 17
+}
+```
+```sh
+curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
+```
+
+### Response Body
+- `error`: array
+  - string - information on what went wrong, if anything
+    - `###` user not found
+    - `###` invalid token
+    - `###` expired token
+    - `###` invalid item uid
+```json
+{
+  "error": [ "" ]
 }
 ```
