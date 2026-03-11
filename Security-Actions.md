@@ -6,6 +6,8 @@
 | GET    | `/auth`          | Request to receive a new token         |
 | PUT    | `/auth/{id}`     | Request to extend a token's lifespan   |
 | DELETE | `/auth/{id}`     | Request to cancel a token's lifespan   |
+| POST   | `/user`          | Request to register a new user         |
+| DELETE | `/user/{id}`     | Request to delete an existing user     |
 
 ## GET `/auth`
 ### Request Body
