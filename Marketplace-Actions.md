@@ -92,7 +92,7 @@ curl -X POST 'https://localhost:4141/inventory/123456' -H 'Content-Type: applica
 }
 ```
 ```sh
-curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17,"want":0.85}'
+curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17,"want":0.85}'
 ```
 
 ### Response Body
@@ -121,7 +121,7 @@ curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: 
 }
 ```
 ```sh
-curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
+curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
 ```
 
 ### Response Body
@@ -153,7 +153,7 @@ curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: 
 }
 ```
 ```sh
-curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
+curl -X DELETE 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
 ```
 
 ### Response Body
