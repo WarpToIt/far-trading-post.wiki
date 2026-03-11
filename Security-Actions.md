@@ -25,6 +25,7 @@ curl -X GET 'https://localhost:4141/auth' -H 'Content-Type: application/json' -d
 
 ### Response Body
 - `id`: integer - the user's unique id
+- `username`: string - the user's name
 - `token`: string - the user's new authentication token
 - `expires_at`: string - ISO8601 timestamp of when the token expires
 - `error`: string - information on what went wrong, if anything
@@ -33,6 +34,7 @@ curl -X GET 'https://localhost:4141/auth' -H 'Content-Type: application/json' -d
 ```json
 {
   "id": "123456",
+  "username": "Amy Sally",
   "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo",
   "expires_at": "2026-03-05T00:00:00Z",
   "error": ""
@@ -81,6 +83,60 @@ curl -X DELETE 'https://localhost:4141/auth/123456' -H 'Content-Type: applicatio
   - `###` user not found
   - `###` invalid token
   - `###` expired token
+```json
+{
+  "error": ""
+}
+```
+
+## POST `/user`
+### Request Body
+- `username`: string - The user's name
+- `email`: string - User's email address
+- `passkey`: string - The user's hashed password
+```json
+{
+  "username": "Amy Sally",
+  "email": "amy@sally.com",
+  "passkey": "89342tfoweflskdfiuhl"
+}
+```
+```sh
+curl -X POST 'https://localhost:4141/user' -H 'Content-Type: application/json' -d '{"username":"Amy Sally","email":"amy@sally.com","passkey":"89342tfoweflskdfiuhl"}'
+```
+
+### Response Body
+- `error`: string - information on what went wrong, if anything
+  - `###` username already in use
+  - `###` email already in use
+  - `###` username and email already in use
+```json
+{
+  "error": ""
+}
+```
+
+## DELETE `/user/{id}`
+### Request Body
+- `passkey`: string - The user's hashed password
+- `token`: string - the user's authentication token
+
+```json
+{
+  "passkey": "89342tfoweflskdfiuhl",
+  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"
+}
+```
+```sh
+curl -X DELETE 'https://localhost:4141/user/123456' -H 'Content-Type: application/json' -d '{"passkey":"89342tfoweflskdfiuhl","token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"}'
+```
+
+### Response Body
+- `error`: string - information on what went wrong, if anything
+  - `###` user not found
+  - `###` invalid token
+  - `###` expired token
+  - `###` invalid password
 ```json
 {
   "error": ""
