@@ -11,6 +11,7 @@
 |--------|----------------------------------------|---------------------------------------------------------------|
 | GET    | `/inventory/{actor_id}`                | Request a complete listing of an actor's inventory            |
 | POST   | `/inventory/{actor_id}`                | Request to add an item to an actor's inventory                |
+| PUT    | `/inventory/{actor_id}`                | Request to modify the information of an actor's item entry    |
 | PUT    | `/inventory/{actor_id}/{recipient_id}` | Request to move an item from one actor's inventory to another |
 | DELETE | `/inventory/{actor_id}`                | Request to remove an item from an actor's inventory           |
 
@@ -70,6 +71,37 @@ curl -X POST 'https://localhost:4141/inventory/123456' -H 'Content-Type: applica
     - `###` invalid token
     - `###` expired token
     - `###` invalid item prototype id
+```json
+{
+  "error": [ "" ]
+}
+```
+
+## PUT `/inventory/{actor_id}`
+### Request Body
+- `token`: string - The user's new authentication token
+- `uid`: int - The (per-user) unique id of the item
+- `count`: int - what to set the item's count to (optional)
+- `want`: number - what to set the item's want to (optional)
+```json
+{
+  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo",
+  "uid": 345678,
+  "count": 17,
+  "want": 0.85
+}
+```
+```sh
+curl -X POST 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17,"want":0.85}'
+```
+
+### Response Body
+- `error`: array
+  - string - information on what went wrong, if anything
+    - `###` user not found
+    - `###` invalid token
+    - `###` expired token
+    - `###` invalid item uid
 ```json
 {
   "error": [ "" ]
