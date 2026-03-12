@@ -1,4 +1,4 @@
-# Security Actions
+# Authentication Actions
 > Actions that handle sensitive user information, such as passwords, sessions and account details.
 
 | Method | Endpoint         | Description                            |
