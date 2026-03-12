@@ -1,13 +1,13 @@
 # Authentication Actions
 > Actions that handle sensitive user information, such as passwords, sessions and account details.
 
-| Method | Endpoint         | Description                            |
-|--------|------------------|----------------------------------------|
-| GET    | `/auth`          | Request to receive a new token         |
-| PUT    | `/auth/{id}`     | Request to extend a token's lifespan   |
-| DELETE | `/auth/{id}`     | Request to cancel a token's lifespan   |
-| POST   | `/user`          | Request to register a new user         |
-| DELETE | `/user/{id}`     | Request to delete an existing user     |
+| Method | Endpoint             | Description                            |
+|--------|----------------------|----------------------------------------|
+| GET    | `/auth`              | Request to receive a new token         |
+| PUT    | `/auth/{id}/{token}` | Request to extend a token's lifespan   |
+| DELETE | `/auth/{id}/{token}` | Request to cancel a token's lifespan   |
+| POST   | `/user`              | Request to register a new user         |
+| DELETE | `/user/{id}/{token}` | Request to delete an existing user     |
 
 ## GET `/auth`
 ### Request Body
@@ -41,16 +41,14 @@ curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json'
 }
 ```
 
-## PUT `/auth/{id}`
+## PUT `/auth/{id}/{token}`
 ### Request Body
 - `token`: string - the user's authentication token
 ```json
-{
-  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"
-}
+{ }
 ```
 ```sh
-curl.exe -X PUT 'http://localhost:4141/auth/123456' -H 'Content-Type: application/json' -d '{\"token\": \"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
+curl.exe -X PUT 'http://localhost:4141/auth/123456/gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo' -H 'Content-Type: application/json'
 ```
 
 ### Response Body
@@ -66,16 +64,14 @@ curl.exe -X PUT 'http://localhost:4141/auth/123456' -H 'Content-Type: applicatio
 }
 ```
 
-## DELETE `/auth/{id}`
+## DELETE `/auth/{id}/{token}`
 ### Request Body
 - `token`: string - the user's authentication token
 ```json
-{
-  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"
-}
+{ }
 ```
 ```sh
-curl.exe -X DELETE 'http://localhost:4141/auth/123456' -H 'Content-Type: application/json' -d '{\"token\": \"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
+curl.exe -X DELETE 'http://localhost:4141/auth/123456/gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo' -H 'Content-Type: application/json'
 ```
 
 ### Response Body
@@ -116,19 +112,18 @@ curl.exe -X POST 'http://localhost:4141/user' -H 'Content-Type: application/json
 }
 ```
 
-## DELETE `/user/{id}`
+## DELETE `/user/{id}/{token}`
 ### Request Body
 - `passkey`: string - The user's hashed password
 - `token`: string - the user's authentication token
 
 ```json
 {
-  "passkey": "89342tfoweflskdfiuhl",
-  "token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"
+  "passkey": "89342tfoweflskdfiuhl"
 }
 ```
 ```sh
-curl.exe -X DELETE 'http://localhost:4141/user/123456' -H 'Content-Type: application/json' -d '{\"passkey\":\"89342tfoweflskdfiuhl\",\"token\": \"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
+curl.exe -X DELETE 'http://localhost:4141/user/123456/gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo' -H 'Content-Type: application/json' -d '{\"passkey\":\"89342tfoweflskdfiuhl\"}'
 ```
 
 ### Response Body
