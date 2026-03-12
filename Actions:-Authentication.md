@@ -20,7 +20,7 @@
 }
 ```
 ```sh
-curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json' -d '{"email": "amy@sally.com", "passkey": "89342tfoweflskdfiuhl"}'
+curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json' -d '{\"email\": \"amy@sally.com\", \"passkey\": \"89342tfoweflskdfiuhl\"}'
 ```
 
 ### Response Body
@@ -50,7 +50,7 @@ curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json'
 }
 ```
 ```sh
-curl -X PUT 'https://localhost:4141/auth/123456' -H 'Content-Type: application/json' -d '{"token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"}'
+curl.exe -X PUT 'http://localhost:4141/auth/123456' -H 'Content-Type: application/json' -d '{\"token\": \"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
 ```
 
 ### Response Body
@@ -75,7 +75,7 @@ curl -X PUT 'https://localhost:4141/auth/123456' -H 'Content-Type: application/j
 }
 ```
 ```sh
-curl -X DELETE 'https://localhost:4141/auth/123456' -H 'Content-Type: application/json' -d '{"token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"}'
+curl.exe -X DELETE 'http://localhost:4141/auth/123456' -H 'Content-Type: application/json' -d '{\"token\": \"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
 ```
 
 ### Response Body
@@ -102,7 +102,7 @@ curl -X DELETE 'https://localhost:4141/auth/123456' -H 'Content-Type: applicatio
 }
 ```
 ```sh
-curl -X POST 'https://localhost:4141/user' -H 'Content-Type: application/json' -d '{"username":"Amy Sally","email":"amy@sally.com","passkey":"89342tfoweflskdfiuhl"}'
+curl.exe -X POST 'http://localhost:4141/user' -H 'Content-Type: application/json' -d '{\"username\":\"Amy Sally\",\"email\":\"amy@sally.com\",\"passkey\":\"89342tfoweflskdfiuhl\"}'
 ```
 
 ### Response Body
@@ -128,7 +128,7 @@ curl -X POST 'https://localhost:4141/user' -H 'Content-Type: application/json' -
 }
 ```
 ```sh
-curl -X DELETE 'https://localhost:4141/user/123456' -H 'Content-Type: application/json' -d '{"passkey":"89342tfoweflskdfiuhl","token": "gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"}'
+curl.exe -X DELETE 'http://localhost:4141/user/123456' -H 'Content-Type: application/json' -d '{\"passkey\":\"89342tfoweflskdfiuhl\",\"token\": \"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
 ```
 
 ### Response Body
