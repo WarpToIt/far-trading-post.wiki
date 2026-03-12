@@ -89,7 +89,8 @@ curl.exe -X PUT 'http://localhost:4141/auth/123456/gfd8923hf0dsjf2ßjdfsa934tfg9
 }
 ```
 
-## DELETE `/auth/{id}/{token}`
+## Logout
+> DELETE `/auth/{id}/{token}`
 ### Request Body
 - `token`: string - the user's authentication token
 ```json
@@ -110,7 +111,8 @@ curl.exe -X DELETE 'http://localhost:4141/auth/123456/gfd8923hf0dsjf2ßjdfsa934t
 }
 ```
 
-## POST `/user`
+## Register
+> POST `/user`
 ### Request Body
 - `username`: string - The user's name
 - `email`: string - User's email address
@@ -137,7 +139,8 @@ curl.exe -X POST 'http://localhost:4141/user' -H 'Content-Type: application/json
 }
 ```
 
-## DELETE `/user/{id}/{token}`
+## UnRegister
+> DELETE `/user/{id}/{token}`
 ### Request Body
 - `passkey`: string - The user's hashed password
 - `token`: string - the user's authentication token
