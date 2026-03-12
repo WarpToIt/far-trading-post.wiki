@@ -1,36 +1,22 @@
 # Namespaces
 
 ## Authentication
-> `FarTrader.Auth`
+> `FarTrader.Authentication`
 
-LocalApi: `AuthApi`
+LocalApi: `AuthenticationApi`
 
 EventSystem: `AuthEvents`
 
 ## Navigation
 > `FarTrader.Navigation`
 
-LocalApi: `NavApi`
+LocalApi: `NavigationApi`
 
 EventSystem: `NavEvents`
 
 ## Marketplace
 > `FarTrader.Marketplace`
 
-LocalApi: `MarketApi`
+LocalApi: `MarketplaceApi`
 
 EventSystem: `MarketEvents`
-
-## World
-> `FarTrader.World`
-
-LocalApi: `WorldApi`
-
-EventSystem: `WorldEvents`
-
-## Database
-> `FarTrader.Database`
-
-LocalApi: `DbApi`
-
-EventSystem: `-`
