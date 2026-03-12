@@ -20,7 +20,7 @@
 }
 ```
 ```sh
-curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json' -d '{\"email\": \"amy@sally.com\", \"passkey\": \"89342tfoweflskdfiuhl\"}'
+curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json' -d '{ \"email\": \"amy@sally.com\", \"passkey\": \"89342tfoweflskdfiuhl\" }'
 ```
 
 ### Response Body
@@ -98,7 +98,7 @@ curl.exe -X DELETE 'http://localhost:4141/auth/123456/gfd8923hf0dsjf2ßjdfsa934t
 }
 ```
 ```sh
-curl.exe -X POST 'http://localhost:4141/user' -H 'Content-Type: application/json' -d '{\"username\":\"Amy Sally\",\"email\":\"amy@sally.com\",\"passkey\":\"89342tfoweflskdfiuhl\"}'
+curl.exe -X POST 'http://localhost:4141/user' -H 'Content-Type: application/json' -d '{ \"username\":\"Amy Sally\",\"email\":\"amy@sally.com\",\"passkey\":\"89342tfoweflskdfiuhl\" }'
 ```
 
 ### Response Body
@@ -123,7 +123,7 @@ curl.exe -X POST 'http://localhost:4141/user' -H 'Content-Type: application/json
 }
 ```
 ```sh
-curl.exe -X DELETE 'http://localhost:4141/user/123456/gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo' -H 'Content-Type: application/json' -d '{\"passkey\":\"89342tfoweflskdfiuhl\"}'
+curl.exe -X DELETE 'http://localhost:4141/user/123456/gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo' -H 'Content-Type: application/json' -d '{ \"passkey\":\"89342tfoweflskdfiuhl\" }'
 ```
 
 ### Response Body
