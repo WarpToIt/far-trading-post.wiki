@@ -25,7 +25,7 @@
 }
 ```
 ```sh
-curl -X GET 'https://localhost:4141/inventory/123456' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo"}'
+curl.exe -X GET 'http://localhost:4141/inventory/123456' -H 'Content-Type: application/json' -d '{\"token\":\"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\"}'
 ```
 
 ### Response Body
@@ -63,7 +63,7 @@ curl -X GET 'https://localhost:4141/inventory/123456' -H 'Content-Type: applicat
 }
 ```
 ```sh
-curl -X POST 'https://localhost:4141/inventory/123456' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","proto_id":234567,"count":17,"want":0.85}'
+curl.exe -X POST 'http://localhost:4141/inventory/123456' -H 'Content-Type: application/json' -d '{\"token\":\"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\",\"proto_id\":234567,\"count\":17,\"want\":0.85}'
 ```
 
 ### Response Body
@@ -95,7 +95,7 @@ curl -X POST 'https://localhost:4141/inventory/123456' -H 'Content-Type: applica
 }
 ```
 ```sh
-curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17,"want":0.85}'
+curl.exe -X PUT 'http://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{\"token\":\"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\",\"uid\":345678,\"count\":17,\"want\":0.85}'
 ```
 
 ### Response Body
@@ -125,7 +125,7 @@ curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: a
 }
 ```
 ```sh
-curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
+curl.exe -X PUT 'http://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{\"token\":\"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\",\"uid\":345678,\"count\":17}'
 ```
 
 ### Response Body
@@ -158,7 +158,7 @@ curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: a
 }
 ```
 ```sh
-curl -X DELETE 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{"token":"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo","uid":345678,"count":17}'
+curl.exe -X DELETE 'http://localhost:4141/inventory/123456/654321' -H 'Content-Type: application/json' -d '{\"token\":\"gfd8923hf0dsjf2ßjdfsa934tfg9tzdh8iseruwgo\",\"uid\":345678,\"count\":17}'
 ```
 
 ### Response Body
