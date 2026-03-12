@@ -15,7 +15,8 @@
 | PUT    | `/inventory/{actor_id}/{recipient_id}` | Request to move an item from one actor's inventory to another |
 | DELETE | `/inventory/{actor_id}`                | Request to remove an item from an actor's inventory           |
 
-## GET `/inventory/{actor_id}`
+## List
+> GET `/inventory/{actor_id}`
 ### Request Body
 - `token`: string - The user's new authentication token
 ```json
@@ -46,7 +47,8 @@ curl -X GET 'https://localhost:4141/inventory/123456' -H 'Content-Type: applicat
 }
 ```
 
-## POST `/inventory/{actor_id}`
+## Give
+> POST `/inventory/{actor_id}`
 ### Request Body
 - `token`: string - The user's new authentication token
 - `proto_id`: int - the id of the item's prototype
@@ -77,7 +79,8 @@ curl -X POST 'https://localhost:4141/inventory/123456' -H 'Content-Type: applica
 }
 ```
 
-## PUT `/inventory/{actor_id}`
+## Edit
+> PUT `/inventory/{actor_id}`
 ### Request Body
 - `token`: string - The user's new authentication token
 - `uid`: int - The (per-user) unique id of the item
@@ -108,7 +111,8 @@ curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: a
 }
 ```
 
-## PUT `/inventory/{actor_id}/{recipient_id}`
+## Transfer
+> PUT `/inventory/{actor_id}/{recipient_id}`
 ### Request Body
 - `token`: string - The user's new authentication token
 - `uid`: int - The (per-user) unique id of the item
@@ -140,7 +144,8 @@ curl -X PUT 'https://localhost:4141/inventory/123456/654321' -H 'Content-Type: a
 }
 ```
 
-## DELETE `/inventory/{actor_id}`
+## Remove
+> DELETE `/inventory/{actor_id}`
 ### Request Body
 - `token`: string - The user's new authentication token
 - `uid`: int - The (per-user) unique id of the item
