@@ -20,7 +20,7 @@
 }
 ```
 ```sh
-curl -X GET 'https://localhost:4141/auth' -H 'Content-Type: application/json' -d '{"email": "amy@sally.com", "passkey": "89342tfoweflskdfiuhl"}'
+curl.exe -X GET 'http://localhost:4141/auth' -H 'Content-Type: application/json' -d '{"email": "amy@sally.com", "passkey": "89342tfoweflskdfiuhl"}'
 ```
 
 ### Response Body
